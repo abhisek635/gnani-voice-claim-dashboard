@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d18" />
+  <title>Gnani • Voice Claims Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="/" aria-label="Gnani claims home">
+        <span class="brand-mark">G</span>
+        <span class="brand-copy"><strong>gnani</strong><small>CLAIMS WORKSPACE</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-item" href="#claim-details"><span class="nav-icon">▤</span> Current claim <span class="nav-count">01</span></a>
+        <a class="nav-item" href="#voice-session"><span class="nav-icon">◉</span> Voice assistant</a>
+        <a class="nav-item" href="#demo-data"><span class="nav-icon">▦</span> Demo policies</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="engine-card">
+          <div class="engine-card-top"><span class="engine-pulse" id="apiStatusDot"></span><span>VOICE ENGINE</span></div>
+          <strong>Gnani AI</strong>
+          <p>Prisma · Evon · Timbre</p>
+          <span class="engine-state" id="engineState">Checking connection…</span>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">GC</div>
+          <div><strong>Claims Console</strong><small>Operator workspace</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="secure-label"><span class="secure-dot"></span> Secure session</div>
+          <button id="muteBtn" class="icon-btn" type="button" title="Toggle voice playback" aria-label="Toggle voice playback">◖))</button>
+          <button id="resetBtn" class="new-claim-btn" type="button"><span>＋</span> New claim</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">MOTOR INSURANCE • INTAKE</div>
+            <h1>Claims overview</h1>
+            <p>Capture accident details naturally with a multilingual AI voice assistant.</p>
+          </div>
+          <div class="date-chip"><span class="date-icon">◷</span> Live workspace <span class="live-indicator"></span></div>
+        </section>
+
+        <div id="apiWarningBanner" class="alert alert-warning hidden">
+          <span class="alert-icon">!</span>
+          <div><strong>Gnani API key required</strong><p>Add <code>GNANI_API_KEY</code> to your <code>.env</code> file and restart the server to enable voice processing.</p></div>
+        </div>
+
+        <div id="injuryBanner" class="alert alert-danger hidden">
+          <span class="alert-icon">!</span>
+          <div class="alert-copy"><strong>Emergency response required — claim paused</strong><p>Please contact emergency services (112) first. Resume only after confirming everyone is safe.</p></div>
+          <a href="tel:112" class="emergency-link">Call 112 <span>↗</span></a>
+        </div>
+
+        <section class="metrics-grid" aria-label="Claim summary">
+          <article class="metric-card">
+            <div class="metric-top"><span>ACTIVE CLAIM</span><span class="metric-icon cyan">▤</span></div>
+            <strong class="metric-value" id="metricClaim">CLM-2026-NEW</strong>
+            <small>Current intake session</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>INTAKE STATUS</span><span class="metric-icon violet">◷</span></div>
+            <strong class="metric-value metric-status" id="metricStatus">COLLECTING</strong>
+            <small id="metricStatusHint">Waiting for caller details</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>POLICY VERIFICATION</span><span class="metric-icon green">✓</span></div>
+            <strong class="metric-value" id="metricVerification">Pending</strong>
+            <small id="metricVerificationHint">Awaiting policy and vehicle IDs</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>SAFETY CHECK</span><span class="metric-icon amber">＋</span></div>
+            <strong class="metric-value" id="metricSafety">Not confirmed</strong>
+            <small id="metricSafetyHint">Injury status not yet provided</small>
+          </article>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel claim-panel" id="claim-details">
+            <div class="panel-heading">
+              <div><div class="eyebrow">CASE INFORMATION</div><h2>Claim details</h2></div>
+              <div class="claim-heading-meta"><span class="status-pill" id="claimStatusPill">Collecting</span><span class="lang-pill" id="langPill">indic-auto</span></div>
+            </div>
+            <div class="claim-reference">
+              <div><span class="field-label">CLAIM REFERENCE</span><strong id="claimIdLabel">CLM-2026-NEW</strong></div>
+              <span class="reference-tag">LIVE INTAKE</span>
+            </div>
+            <div class="fields-grid">
+              <div class="field-item"><span class="field-label">Policy number</span><span class="field-value" id="fPolicy">—</span></div>
+              <div class="field-item"><span class="field-label">Vehicle registration</span><span class="field-value mono" id="fVehicle">—</span></div>
+              <div class="field-item"><span class="field-label">Date &amp; time</span><span class="field-value" id="fDateTime">—</span></div>
+              <div class="field-item"><span class="field-label">Accident location</span><span class="field-value" id="fLocation">—</span></div>
+              <div class="field-item full"><span class="field-label">Damaged parts</span><span class="field-value" id="fParts">—</span></div>
+              <div class="field-item"><span class="field-label">Third-party involvement</span><span class="field-value" id="fThirdParty">—</span></div>
+              <div class="field-item"><span class="field-label">Anyone hurt?</span><span class="field-value" id="fHurt">—</span></div>
+            </div>
+            <div class="verify-bar" id="verifyBar"><span class="verify-symbol">◌</span><span>Synthetic policy match: <strong>Waiting for IDs</strong></span></div>
+            <div class="panel-footnote"><span class="footnote-icon">ⓘ</span> Demo environment uses synthetic policy and vehicle records.</div>
+          </section>
+
+          <section class="panel voice-panel" id="voice-session">
+            <div class="panel-heading">
+              <div><div class="eyebrow">GNANI AI • MULTILINGUAL</div><h2>Voice assistant</h2></div>
+              <span class="online-badge"><span></span> Ready</span>
+            </div>
+            <div class="assistant-intro">
+              <div class="assistant-orb"><span>G</span><i></i></div>
+              <div><strong>Your claim assistant</strong><p>Speak naturally in Hindi, English or a supported Indian language.</p></div>
+            </div>
+            <div class="chat-log" id="chatLog" aria-live="polite">
+              <div class="msg msg-agent">
+                <div class="msg-meta">GNANI CLAIM ASSISTANT <span>• NOW</span></div>
+                <div class="msg-body">Welcome. I can help register your motor claim. Hold the microphone and describe what happened. First, is anyone hurt?</div>
+              </div>
+            </div>
+            <div class="live-transcript hidden" id="liveTranscriptBox"><span class="pulse-dot"></span><span id="liveTranscriptText">Listening…</span></div>
+            <div class="voice-controls">
+              <div class="controls-row">
+                <label class="lang-select-wrap"><span>Speech language</span>
+                  <select id="langSelect">
+                    <option value="indic-auto" selected>Auto detect · Code-mix</option>
+                    <option value="hi-IN,en-IN">Hindi + English</option>
+                    <option value="kn-IN,en-IN">Kannada + English</option>
+                    <option value="ta-IN,en-IN">Tamil + English</option>
+                    <option value="te-IN,en-IN">Telugu + English</option>
+                    <option value="mr-IN,en-IN">Marathi + English</option>
+                    <option value="bn-IN,en-IN">Bengali + English</option>
+                    <option value="gu-IN,en-IN">Gujarati + English</option>
+                    <option value="ml-IN,en-IN">Malayalam + English</option>
+                    <option value="pa-IN,en-IN">Punjabi + English</option>
+                    <option value="en-IN">English (India)</option>
+                  </select>
+                </label>
+                <button id="replayBtn" class="replay-btn" type="button" disabled>↻ Replay response</button>
+              </div>
+              <button id="pttBtn" class="ptt-btn" type="button">
+                <span class="ptt-icon">🎙</span><span class="ptt-text" id="pttLabel">HOLD TO TALK</span><span class="ptt-arrow">↗</span>
+              </button>
+              <p class="hint"><span class="keyboard-key">SPACE</span> Hold to speak · Release to send</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel demo-panel" id="demo-data">
+          <div class="panel-heading">
+            <div><div class="eyebrow">SANDBOX DATA</div><h2>Demo policies &amp; vehicles</h2></div>
+            <span class="demo-count">SYNTHETIC RECORDS</span>
+          </div>
+          <p class="section-description">Reference records available for demonstrating policy and vehicle matching. These are not real customer records.</p>
+          <div id="syntheticList" class="synthetic-list"><div class="synthetic-row">Loading demo records…</div></div>
+        </section>
+
+        <footer class="page-footer"><span>GNANI AI CLAIMS WORKSPACE</span><span>Powered by Prisma v3.0 · Evon v3.5 · Timbre v3.0</span></footer>
+      </div>
+    </main>
+  </div>
+  <audio id="agentAudio" playsinline></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>
